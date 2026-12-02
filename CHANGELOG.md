@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.1 — 2026-12-02
+
+- Added explicit chat rendering guidance for minimal bold, inline code, tables, and warnings.
+- Added a chat rendering reference and a dedicated evaluation case.
+- Added capability-testing matrix documenting what is automated, integrated, or still unverified.
+- Expanded unit tests for full installation, skill backup, invalid manifests, required categories, and strict preservation checks.
+
 ## v0.1.0 — 2026-12-02
 
 - Added a thin global communication contract and project-level fragment.

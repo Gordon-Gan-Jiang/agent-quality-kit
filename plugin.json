@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-communication",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A thin, evaluation-driven Codex communication kit for clear technical explanations, diagnosis, design reviews, and delivery notes.",
   "author": {
     "name": "agent-quality-kit"

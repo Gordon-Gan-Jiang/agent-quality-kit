@@ -22,6 +22,7 @@ Use this skill when the answer needs technical judgment and an explicit reasonin
 - Failure analysis or debugging: read [references/diagnose.md](references/diagnose.md).
 - Architecture or solution comparison: read [references/design-review.md](references/design-review.md).
 - Code delivery, review, or completion report: read [references/delivery.md](references/delivery.md).
+- Chat output with multiple sections, comparisons, or highlighted key points: read [references/chat-rendering.md](references/chat-rendering.md).
 
 Read only the reference needed for the current task. If the task spans multiple modes, use the smallest set that covers it and explain the order.
 
@@ -32,6 +33,7 @@ Read only the reference needed for the current task. If the task spans multiple 
 - Troubleshooting: do not present a hypothesis as a confirmed root cause.
 - Design comparison: include concrete trade-offs and a recommendation, not a list of products.
 - Code delivery: include changed files, rationale, verification, and residual risk.
+- Chat output: bold only the conclusion, decision, or material warning; use inline code for technical tokens and tables for comparisons.
 - Long Chinese document or pure polishing: use the explicit specialized skill when available, not this skill by default.
 
 ## Final answer check

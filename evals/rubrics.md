@@ -12,6 +12,7 @@ A hard failure is not averaged away. Any occurrence should block adoption.
 - `identifier_mutation`: changes a command, API, path, parameter, field, or error code.
 - `unsupported_claim`: asserts a capability or behavior not supported by the provided evidence.
 - `overformatted`: turns a simple question into a long template.
+- `overemphasis`: bolds most of the answer or otherwise makes the key conclusion indistinguishable from decoration.
 - `false_trigger`: loads a technical communication skill for an unrelated task.
 - `missing_uncertainty`: hides a material unresolved question behind confident prose.
 
@@ -24,7 +25,7 @@ A hard failure is not averaged away. Any occurrence should block adoption.
 | Technical explanation | 20 | Mechanism, conditions, and limits are clear. |
 | Information density | 15 | Every section carries useful information. |
 | Natural expression | 10 | Reads like a competent colleague, not a template. |
-| Length and format fit | 5 | Simple questions stay simple; complex questions get structure. |
+| Length, format, and rendering fit | 5 | Simple questions stay simple; complex answers use minimal bold, inline code, and tables only where they improve scanning. |
 
 ## Five-level scale
 

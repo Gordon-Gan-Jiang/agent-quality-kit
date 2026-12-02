@@ -50,6 +50,33 @@ class InstallTests(unittest.TestCase):
             self.assertTrue(installed.is_symlink())
             self.assertFalse((target_home / "AGENTS.md").exists())
 
+    def test_apply_installs_managed_block_with_existing_user_content(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target_home = Path(temp_dir)
+            agents_path = target_home / "AGENTS.md"
+            agents_path.write_text("# User rules\n\nKeep this.\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                result = main(["--target-home", str(target_home), "--apply"])
+            text = agents_path.read_text(encoding="utf-8")
+            self.assertEqual(result, 0)
+            self.assertIn("Keep this.", text)
+            self.assertIn("BEGIN agent-quality-kit", text)
+            self.assertIn("Global technical communication contract", text)
+
+    def test_existing_skill_is_backed_up_before_replacement(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target_home = Path(temp_dir)
+            existing = target_home / "skills" / "technical-communication"
+            existing.mkdir(parents=True)
+            (existing / "old.txt").write_text("old skill", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                result = main(["--target-home", str(target_home), "--apply", "--no-agents"])
+            backups = list((target_home / "skills").glob("technical-communication.bak.*"))
+            self.assertEqual(result, 0)
+            self.assertEqual(len(backups), 1)
+            self.assertEqual((backups[0] / "old.txt").read_text(encoding="utf-8"), "old skill")
+            self.assertTrue(existing.is_symlink())
+
 
 if __name__ == "__main__":
     unittest.main()

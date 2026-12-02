@@ -25,5 +25,6 @@ required_categories = [
   "design",
   "delivery",
   "rewrite",
+  "chat_rendering",
   "trigger_negative",
 ]

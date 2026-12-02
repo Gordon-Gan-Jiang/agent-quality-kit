@@ -39,6 +39,20 @@ class PreservationTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertIn("18", result["added_critical"])
 
+    def test_strict_mode_rejects_added_tokens(self) -> None:
+        before = "失败率是 2%。"
+        after = "失败率是 2%，覆盖 18 个用例。"
+        result = compare_preservation(before, after, strict=True)
+        self.assertFalse(result["ok"])
+        self.assertIn("18", result["added_critical"])
+
+    def test_strict_mode_detects_missing_negation(self) -> None:
+        before = "不能把解析失败标记为无数据。"
+        after = "把解析失败标记为无数据。"
+        result = compare_preservation(before, after, strict=True)
+        self.assertFalse(result["ok"])
+        self.assertIn("不能", result["missing_negations"])
+
 
 if __name__ == "__main__":
     unittest.main()

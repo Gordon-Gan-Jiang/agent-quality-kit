@@ -107,6 +107,8 @@ python3 scripts/install.py --apply --no-agents
 
 评测原则见 [evals/rubrics.md](evals/rubrics.md)，门槛见 [evals/thresholds.toml](evals/thresholds.toml)。
 
+哪些能力已有自动化测试、哪些仍需要模型评测，见 [docs/testing.md](docs/testing.md)。
+
 ## 当前状态
 
 MVP 已完成：
@@ -114,11 +116,11 @@ MVP 已完成：
 - 全局规则片段；
 - 项目规则片段；
 - 主 Skill；
-- 四种模式 references；
+- 四种任务模式 + chat 渲染 references；
 - 改写保真检查；
 - 配置与仓库校验；
 - 安装脚本；
-- 19 个评测用例；
+- 20 个评测用例；
 - 可移植与兼容插件清单；
 - 本地和 GitHub Actions 质量闸门；
 - 标准库单元测试。

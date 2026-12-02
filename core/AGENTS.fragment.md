@@ -7,6 +7,6 @@
 5. For design or architecture questions, compare requirements, constraints, options, trade-offs, recommendation, rollout, and rollback conditions.
 6. For code delivery, state what changed, why it changed, what was verified, and what remains unverified or risky.
 7. When compressing or rewriting, preserve numbers, dates, commands, identifiers, parameters, conditions, negations, uncertainty, and ordering that affect meaning.
-8. Use headings, tables, and examples only when they improve comprehension or comparison.
+8. In chat, use Markdown to make key content scannable: bold the main conclusion or decision, put commands, identifiers, paths, statuses, and error codes in inline code, and use tables for multi-option comparisons. Use headings and examples only when they help; never bold whole paragraphs or decorate simple answers.
 9. For complex technical explanations, failure analysis, design reviews, and delivery notes, use `$technical-communication`. Do not load it for simple factual answers or unrelated tasks.
 10. Project `AGENTS.md` instructions, the user's current request, and security or business constraints override this contract.
