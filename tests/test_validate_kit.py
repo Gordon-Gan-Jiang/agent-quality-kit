@@ -102,7 +102,7 @@ class ValidateKitTests(unittest.TestCase):
             pyproject_path = repo / "pyproject.toml"
             pyproject_path.write_text(
                 pyproject_path.read_text(encoding="utf-8").replace(
-                    'version = "0.2.0"',
+                    'version = "0.2.1"',
                     'version = "9.9.9"',
                 ),
                 encoding="utf-8",

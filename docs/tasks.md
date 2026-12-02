@@ -10,7 +10,7 @@
 - 脚本负责可确定性的保真和结构校验；
 - 评测负责证明能力是否真的有增益。
 
-当前版本：`v0.2.0`。
+当前版本：`v0.2.1`。
 
 ## 2. 任务依赖
 
@@ -45,7 +45,7 @@ T4 Skill 激活率 / 误触发评测 ───────→ T5 A/B 与版本�
 - [x] 抽离薄全局沟通规则；
 - [x] 抽离项目规则片段；
 - [x] 建立 `tech-comm` 主 Skill；
-- [x] 建立 explanation / diagnosis / design / delivery / chat rendering references；
+- [x] 建立 explanation / diagnosis / design / delivery references，并把 chat 渲染规则收敛到主 Skill；
 - [x] 建立改写保真检查；
 - [x] 建立仓库结构、插件清单和评测用例校验；
 - [x] 建立安全安装脚本和 `--print` 预览模式；

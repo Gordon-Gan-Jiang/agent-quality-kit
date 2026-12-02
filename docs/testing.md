@@ -37,7 +37,7 @@
 | 改写缺失数字/标识符 | 单元 | `test_detects_missing_number`、`test_detects_identifier_mutation` | 已覆盖 |
 | 改写新增 token | 单元 | `test_strict_mode_rejects_added_tokens` | 已覆盖 |
 | 改写遗漏否定词 | 单元 | `test_strict_mode_detects_missing_negation` | 已覆盖 |
-| chat 关键内容高亮规则 | 静态 + 案例定义 | `core/AGENTS.fragment.md`、`references/chat-rendering.md`、`chat-key-highlight` | 规则已定义，模型效果未验证 |
+| chat 关键内容高亮规则 | 静态 + 案例定义 | `core/AGENTS.fragment.md`、`SKILL.md` 的 chat 输出约束、`chat-key-highlight` | 规则已定义，模型效果未验证 |
 | Skill 是否被正确加载 | 模型评测 | 尚未运行 Caliper 或 skillfit | 未验证 |
 | 回答结构评分 | 模型评测 | `evals/rubrics.md` | 评分标准已定义，尚未跑基线 |
 | 误触发率 | 模型评测 | `trigger-negative-weather` 等案例 | 用例已定义，尚未跑模型 |
@@ -71,5 +71,5 @@ CHECK_AGNIX=1 bash scripts/check.sh
 1. 用 `evals/cases/core.jsonl` 跑当前配置基线；
 2. 记录 Skill 是否加载、token、延迟和硬失败；
 3. 比较全局规则、单 Skill、多 Skill 三组；
-4. 人工或模型评审 chat 渲染是否做到“少量加粗、技术 token 用行内代码、比较用表格”；
+4. 人工或模型评审 chat 渲染是否做到“一句话加粗结论、技术 token 用行内代码、比较用表格”；
 5. 通过准入门槛后再接入真实 `~/.codex`。

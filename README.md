@@ -3,7 +3,7 @@
 [![Quality gates](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.2.0-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
+[![Version](https://img.shields.io/badge/version-v0.2.1-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
 
 一个可跨项目复用的 Codex 沟通能力包。目标不是让模型“写得更像 AI”，而是让技术回答更容易判断：
 
@@ -172,7 +172,7 @@ Codex 只会为受信任的项目加载项目级 `.codex/config.toml`。`enabled
 codex plugin marketplace add /absolute/path/to/agent-quality-kit
 
 # GitHub 仓库，建议固定 tag
-codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.2.0
+codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.2.1
 
 codex plugin marketplace list
 codex plugin list
@@ -261,7 +261,7 @@ MVP 已完成：
 - 全局规则片段；
 - 项目规则片段；
 - 主 Skill；
-- 四种任务模式 + chat 渲染 references；
+- 四种任务模式 + 内联 chat 重点渲染规则；
 - 改写保真检查；
 - 配置与仓库校验；
 - 项目级 `init / sync / doctor / uninstall` 生命周期；

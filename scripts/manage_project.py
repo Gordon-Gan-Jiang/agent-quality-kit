@@ -18,7 +18,7 @@ from typing import Any
 BEGIN_MARKER = "<!-- BEGIN agent-quality-kit-project -->"
 END_MARKER = "<!-- END agent-quality-kit-project -->"
 SCHEMA_VERSION = 1
-DEFAULT_KIT_VERSION = "0.2.0"
+DEFAULT_KIT_VERSION = "0.2.1"
 
 MANIFEST_REL = Path(".agent-quality-kit/install.json")
 LEGACY_SKILL_REL = Path(".agents/skills/technical-communication")

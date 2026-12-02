@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1 — 2026-12-02
+
+- Simplified the chat rendering contract: lead with one bold conclusion, use inline code for exact technical tokens, and reserve tables for comparisons.
+- Made explicit that Codex chat should not use text color, HTML, or decorative symbols for emphasis.
+- Folded the chat rendering reference into the main skill so there is one shorter, more enforceable rule set.
+
 ## v0.2.0 — 2026-12-02
 
 - **Breaking:** renamed the explicit skill command from `$technical-communication` to `$tech-comm`.

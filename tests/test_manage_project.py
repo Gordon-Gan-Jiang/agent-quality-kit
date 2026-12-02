@@ -37,7 +37,7 @@ def make_kit_root(base: Path) -> Path:
     shutil.copy2(ROOT / PROJECT_FRAGMENT_REL, fragment)
     shutil.copy2(ROOT / GLOBAL_FRAGMENT_REL, kit / GLOBAL_FRAGMENT_REL)
     (kit / "pyproject.toml").write_text(
-        '[project]\nname = "agent-quality-kit"\nversion = "0.2.0"\n',
+        '[project]\nname = "agent-quality-kit"\nversion = "0.2.1"\n',
         encoding="utf-8",
     )
     return kit
@@ -108,8 +108,8 @@ class ManageProjectTests(unittest.TestCase):
             manifest = load_manifest(project)
             self.assertIsNotNone(manifest)
             assert manifest is not None
-            self.assertEqual(manifest["kit"]["version"], "0.2.0")
-            self.assertEqual(len(manifest["managed_files"]), 7)
+            self.assertEqual(manifest["kit"]["version"], "0.2.1")
+            self.assertEqual(len(manifest["managed_files"]), 6)
 
     def test_init_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -156,7 +156,7 @@ class ManageProjectTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (kit / "pyproject.toml").write_text(
-                '[project]\nname = "agent-quality-kit"\nversion = "0.2.1"\n',
+                '[project]\nname = "agent-quality-kit"\nversion = "0.2.2"\n',
                 encoding="utf-8",
             )
             result = quiet(sync_project, project, apply=True, force=False, kit_root=kit)
@@ -165,7 +165,7 @@ class ManageProjectTests(unittest.TestCase):
             self.assertIn("Upstream change.", target_skill.read_text(encoding="utf-8"))
             manifest = load_manifest(project)
             assert manifest is not None
-            self.assertEqual(manifest["kit"]["version"], "0.2.1")
+            self.assertEqual(manifest["kit"]["version"], "0.2.2")
             self.assertEqual(quiet(doctor_project, project, kit_root=kit), 0)
 
     def test_sync_adds_and_removes_upstream_files(self) -> None:

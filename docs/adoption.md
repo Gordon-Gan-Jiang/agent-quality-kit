@@ -238,7 +238,7 @@ codex plugin list
 远端来源建议固定 tag：
 
 ```bash
-codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.2.0
+codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.2.1
 ```
 
 ### 5.2 Enable it for one project
@@ -339,7 +339,7 @@ D: 全局规则 + 多个 Skill
 跨项目使用时，不要直接依赖浮动分支。给能力包打 tag：
 
 ```bash
-git tag v0.2.0
+git tag v0.2.1
 ```
 
 项目在 `.agent-quality-kit/install.json` 和仓库提交中记录版本。升级前重新跑评测和 `validate_kit.py`。
