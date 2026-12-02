@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Engineering Communication logo">
+  <rect width="256" height="256" rx="56" fill="#0F172A"/>
+  <rect x="46" y="48" width="164" height="160" rx="28" fill="#2563EB"/>
+  <path d="M78 91h100M78 125h76M78 159h92" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="181" cy="125" r="15" fill="#BFDBFE"/>
+</svg>

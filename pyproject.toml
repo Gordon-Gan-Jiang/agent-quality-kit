@@ -1,0 +1,10 @@
+[project]
+name = "agent-quality-kit"
+version = "0.1.0"
+description = "Reusable Codex communication policy, skill, and evaluation harness"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.agent-quality-kit]
+skill = "skills/technical-communication"
+plugin = ".codex-plugin/plugin.json"

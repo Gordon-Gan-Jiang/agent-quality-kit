@@ -1,0 +1,29 @@
+[runs]
+minimum_trials = 3
+important_trials = 5
+
+[hard_failures]
+max_count = 0
+
+[quality]
+minimum_relative_clarity_gain = 0.10
+minimum_absolute_score_gain = 4
+
+[cost]
+max_simple_task_token_increase = 0.15
+max_latency_increase_without_quality_gain = 0.20
+
+[trigger]
+minimum_precision = 0.80
+maximum_false_trigger_rate = 0.10
+
+[coverage]
+minimum_cases = 15
+required_categories = [
+  "simple_answer",
+  "diagnosis",
+  "design",
+  "delivery",
+  "rewrite",
+  "trigger_negative",
+]

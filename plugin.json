@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "engineering-communication",
+  "version": "0.1.0",
+  "description": "A thin, evaluation-driven Codex communication kit for clear technical explanations, diagnosis, design reviews, and delivery notes.",
+  "author": {
+    "name": "agent-quality-kit"
+  },
+  "license": "MIT",
+  "keywords": [
+    "communication",
+    "engineering",
+    "codex",
+    "skill",
+    "evaluation",
+    "technical-writing"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Engineering Communication",
+        "shortDescription": "Clearer technical answers",
+        "longDescription": "A thin global communication contract plus one technical-communication skill. It improves structure, evidence discipline, trade-off clarity, and delivery notes without replacing source investigation, tests, or project-specific facts.",
+        "developerName": "agent-quality-kit",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Use $technical-communication to explain this technical issue clearly.",
+          "Diagnose this failure and separate evidence from hypotheses."
+        ],
+        "brandColor": "#2563EB",
+        "composerIcon": "./assets/composer-icon.svg",
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+tools = ["codex"]
+
+[tool_versions]
+codex = "0.142.5"
