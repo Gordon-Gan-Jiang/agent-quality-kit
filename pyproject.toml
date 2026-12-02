@@ -5,6 +5,11 @@ description = "Reusable Codex communication policy, skill, and evaluation harnes
 requires-python = ">=3.11"
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/Gordon-Gan-Jiang/agent-quality-kit"
+Repository = "https://github.com/Gordon-Gan-Jiang/agent-quality-kit.git"
+Issues = "https://github.com/Gordon-Gan-Jiang/agent-quality-kit/issues"
+
 [tool.agent-quality-kit]
 skill = "skills/technical-communication"
 plugin = ".codex-plugin/plugin.json"

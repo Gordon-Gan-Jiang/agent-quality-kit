@@ -1,5 +1,10 @@
 # Agent Quality Kit
 
+[![Quality gates](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/version-v0.1.1-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
+
 一个可跨项目复用的 Codex 沟通能力包。目标不是让模型“写得更像 AI”，而是让技术回答更容易判断：
 
 - 结论是否先出现；
@@ -21,6 +26,14 @@
 
 这不是一个“多装几个写作 Skill”的仓库。核心能力只有一个 `technical-communication` Skill，专项长文和润色能力应当在证明有增益后再增加。
 
+## GitHub
+
+- 仓库：[Gordon-Gan-Jiang/agent-quality-kit](https://github.com/Gordon-Gan-Jiang/agent-quality-kit)
+- Issues：[问题反馈与需求](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/issues)
+- Releases：[版本发布](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
+- CI：[Quality Gates](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml)
+- 相关工程实践：[TradingAgents-AShare](https://github.com/Gordon-Gan-Jiang/TradingAgents-AShare)
+
 ## 仓库结构
 
 ```text
@@ -39,6 +52,13 @@ agent-quality-kit/
 ```
 
 ## 快速开始
+
+### 0. 获取仓库
+
+```bash
+git clone https://github.com/Gordon-Gan-Jiang/agent-quality-kit.git
+cd agent-quality-kit
+```
 
 ### 1. 校验仓库
 
