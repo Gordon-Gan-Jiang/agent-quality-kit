@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.3 — 2026-12-02
+
+- Added a project-level lifecycle: `init`, `sync`, `doctor`, and `uninstall`.
+- Added `.agent-quality-kit/install.json` with version, managed-file hashes, and `AGENTS.md` block hashes.
+- Added independent `<!-- BEGIN agent-quality-kit-project -->` managed blocks containing both the global contract and project-specific rules; specflow blocks can coexist.
+- Added dry-run defaults, local-modification detection, conflict refusal, `--force` backups, and safe uninstall.
+- Added project installation tests and version-consistency validation.
+- Documented the project-asset path as the recommended workflow and kept Codex plugin installation as an optional discovery path.
+
 ## v0.1.2 — 2026-12-02
 
 - Added a repo marketplace so the plugin can be discovered and installed from the Codex Plugins Directory.

@@ -3,7 +3,7 @@
 [![Quality gates](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.1.2-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
+[![Version](https://img.shields.io/badge/version-v0.1.3-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
 
 一个可跨项目复用的 Codex 沟通能力包。目标不是让模型“写得更像 AI”，而是让技术回答更容易判断：
 
@@ -47,7 +47,7 @@ agent-quality-kit/
 ├── .codex/config.toml                   # 仅在本项目启用该插件
 ├── core/                                # 可合并进全局/项目 AGENTS.md 的片段
 ├── evals/                               # 回归任务、评分规则和门槛
-├── scripts/                             # 校验、改写保真检查、安装
+├── scripts/                             # 校验、改写保真检查、全局/项目安装
 ├── tests/                               # 标准库 unittest
 └── docs/                                # 架构、接入、任务拆分
 ```
@@ -108,7 +108,45 @@ bash scripts/check.sh
 CHECK_AGNIX=1 bash scripts/check.sh
 ```
 
-### 2A. 通过 Codex 插件目录安装（推荐，项目级）
+### 2A. 项目级安装（推荐，线路 B）
+
+项目级安装会把 Skill、项目规则和安装状态写入目标工程，适合团队仓库和需要固定版本的项目：
+
+```bash
+python3 scripts/manage_project.py init --project /path/to/project --apply
+python3 scripts/manage_project.py doctor --project /path/to/project
+```
+
+它会写入：
+
+```text
+target-project/
+├── .agents/skills/technical-communication/
+├── AGENTS.md
+└── .agent-quality-kit/install.json
+```
+
+`AGENTS.md` 使用独立的受管理块，块内同时包含全局通信底线和项目适配规则；不会覆盖已有用户内容，也不会和 specflow 的标记块冲突。`install.json` 记录版本、托管文件哈希和同步时间。
+
+升级：
+
+```bash
+git pull
+python3 scripts/manage_project.py sync --project /path/to/project --apply
+python3 scripts/manage_project.py doctor --project /path/to/project
+```
+
+`init`、`sync` 和 `uninstall` 默认是 dry-run，只有显式传入 `--apply` 才修改文件。`sync` 发现本地修改和上游修改冲突时会拒绝覆盖；确认后才使用 `--force`，并自动备份原文件。
+
+卸载：
+
+```bash
+python3 scripts/manage_project.py uninstall --project /path/to/project --apply
+```
+
+只删除本项目安装器管理的文件和管理块，保留用户文件及其他工具的受管理内容。
+
+### 2B. 通过 Codex 插件目录安装（可选）
 
 把本仓库放在 Codex 中打开并信任项目。仓库内的 `.agents/plugins/marketplace.json` 会让 Codex 识别它为一个 repo marketplace。
 
@@ -132,7 +170,7 @@ Codex 只会为受信任的项目加载项目级 `.codex/config.toml`。`enabled
 codex plugin marketplace add /absolute/path/to/agent-quality-kit
 
 # GitHub 仓库，建议固定 tag
-codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.1.2
+codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.1.3
 
 codex plugin marketplace list
 codex plugin list
@@ -155,7 +193,7 @@ target-project/
 
 > 插件安装的是 `technical-communication` Skill；它不会自动把 `core/AGENTS.fragment.md` 写进全局 `AGENTS.md`。需要常驻沟通规则时，继续使用下一节的脚本安装，或把 `core/project-AGENTS.fragment.md` 合并到项目规则中。
 
-### 2B. 使用脚本安装（全局 Skill + 全局规则）
+### 2C. 使用脚本安装（全局 Skill + 全局规则）
 
 先预览：
 
@@ -224,7 +262,8 @@ MVP 已完成：
 - 四种任务模式 + chat 渲染 references；
 - 改写保真检查；
 - 配置与仓库校验；
-- 安装脚本；
+- 项目级 `init / sync / doctor / uninstall` 生命周期；
+- 全局安装脚本；
 - 20 个评测用例；
 - 可移植与兼容插件清单；
 - 仓库级 marketplace 与项目级启用配置；

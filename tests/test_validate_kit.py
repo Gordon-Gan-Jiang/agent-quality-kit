@@ -91,6 +91,28 @@ class ValidateKitTests(unittest.TestCase):
             errors, _warnings = validate_repo(repo)
             self.assertTrue(any("does not match plugin.json" in error for error in errors), errors)
 
+    def test_pyproject_version_must_match_plugin_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            repo = Path(temp_dir) / "repo"
+            shutil.copytree(
+                ROOT,
+                repo,
+                ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", "results"),
+            )
+            pyproject_path = repo / "pyproject.toml"
+            pyproject_path.write_text(
+                pyproject_path.read_text(encoding="utf-8").replace(
+                    'version = "0.1.3"',
+                    'version = "9.9.9"',
+                ),
+                encoding="utf-8",
+            )
+            errors, _warnings = validate_repo(repo)
+            self.assertTrue(
+                any("version does not match" in error for error in errors),
+                errors,
+            )
+
     def test_short_description_limit_is_enforced(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             repo = Path(temp_dir) / "repo"

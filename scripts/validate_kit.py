@@ -271,6 +271,7 @@ def validate_repo(root: Path) -> tuple[list[str], list[str]]:
         root / "evals" / "cases" / "core.jsonl",
         root / "evals" / "thresholds.toml",
         root / "scripts" / "install.py",
+        root / "scripts" / "manage_project.py",
         root / "scripts" / "check_preservation.py",
     ]
     for path in required:
@@ -311,6 +312,18 @@ def validate_repo(root: Path) -> tuple[list[str], list[str]]:
         for key in ("name", "version"):
             if portable.get(key) != compatibility.get(key):
                 errors.append(f"plugin manifests disagree on {key}")
+        pyproject_path = root / "pyproject.toml"
+        if pyproject_path.exists():
+            try:
+                pyproject = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+            except tomllib.TOMLDecodeError as exc:
+                errors.append(f"pyproject.toml is invalid: {exc}")
+            else:
+                project_version = pyproject.get("project", {}).get("version")
+                if project_version != portable.get("version"):
+                    errors.append(
+                        "pyproject.toml version does not match plugin.json version"
+                    )
     validate_marketplace(root, plugin_root, errors)
 
     cases_path = root / "evals" / "cases" / "core.jsonl"

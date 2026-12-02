@@ -95,11 +95,46 @@ plugins/engineering-communication/   # 安装后实际加载的插件包
 
 .agents/plugins/marketplace.json     # 仓库级发现与安装策略
 .codex/config.toml                   # 当前项目的启用范围
+scripts/manage_project.py            # 项目资产生命周期安装器
 ```
 
 Codex 社区插件的通用做法是让 marketplace 只负责“发现哪些插件”，让插件目录只包含运行所需内容，让项目配置负责“是否启用”。这样既支持桌面端 Plugins Directory，也避免把 `.git`、测试、评测和未跟踪文件复制进插件缓存。
 
 repo marketplace 适合本地开发和团队分发，不等于公共 Plugins Directory 的上架发布。公共发布仍需走独立提交流程。
+
+### Project asset lifecycle
+
+插件缓存解决“Codex 能否发现能力”，项目安装器解决“工程是否固定并审查资产”。两者职责不同：
+
+```text
+agent-quality-kit checkout
+        ↓
+project init
+        ↓
+.agents/skills/technical-communication/
+AGENTS.md managed block
+.agent-quality-kit/install.json
+        ↓
+project sync
+        ↓
+doctor / conflict detection / backup / rollback
+```
+
+`install.json` 是项目的本地状态清单，不是全局缓存。它记录 kit 版本、托管文件哈希和 `AGENTS.md` 块哈希，使 `sync` 能区分上游更新、本地修改和真实冲突。项目安装器默认 dry-run，只有显式 `--apply` 才修改工程。
+
+`AGENTS.md` 使用独立标记：
+
+```text
+<!-- BEGIN agent-quality-kit-project -->
+...
+<!-- END agent-quality-kit-project -->
+```
+
+这样不会覆盖用户规则，也不会和 specflow 等其他工具的受管理块互相删除。项目安装器与 Codex 插件安装器不是替代关系：
+
+- 插件适合个人在 Codex 页面中发现和临时使用能力；
+- 项目安装器适合团队工程、版本固定、代码审查和 CI 漂移检查；
+- 避免同时依赖全局同名 Skill 与项目 Skill，以免版本和加载顺序不明确。
 
 ## Dependency direction
 

@@ -1,6 +1,6 @@
 {
   "name": "engineering-communication",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "A thin, evaluation-driven Codex communication kit for clear technical explanations, diagnosis, design reviews, and delivery notes.",
   "author": {
     "name": "Gordon-Gan-Jiang",

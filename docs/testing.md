@@ -22,6 +22,14 @@
 | 插件清单和图标字段 | 静态 | `validate_kit.py`、`agnix` | 已覆盖 |
 | repo marketplace 结构与路径 | 静态 + 单元 | `validate_kit.py`、marketplace 单元测试 | 已覆盖 |
 | 项目级插件启用配置 | 静态 + 单元 | `.codex/config.toml` 校验 | 已覆盖 |
+| 项目级 Skill + `AGENTS.md` 安装 | 单元 + 集成 | `tests/test_manage_project.py` | 已覆盖 |
+| 项目级 dry-run 与幂等 `init` | 单元 | `test_init_dry_run_does_not_modify_project`、`test_init_is_idempotent` | 已覆盖 |
+| `AGENTS.md` 独立受管理块 | 单元 | 项目安装器测试、specflow 块共存测试 | 已覆盖 |
+| 升级 / 本地修改 / 冲突检测 | 单元 | `test_sync_updates_changed_source_file_and_version`、冲突测试 | 已覆盖 |
+| 冲突备份与 `--force` | 单元 | sync / uninstall 备份测试 | 已覆盖 |
+| 项目资产卸载 | 单元 | uninstall 保留用户内容测试 | 已覆盖 |
+| 安装清单路径安全 | 单元 | `test_manifest_rejects_path_escape` | 已覆盖 |
+| 包、插件与项目版本一致性 | 静态 + 单元 | `validate_kit.py` | 已覆盖 |
 | Codex CLI 插件安装 | 集成 | 临时 `CODEX_HOME` 中 `codex plugin marketplace add` + `codex plugin add` | 本地已验证 |
 | 评测用例重复 ID | 单元 | `test_eval_cases_have_unique_ids` | 已覆盖 |
 | 必需评测类别 | 单元 | `test_required_eval_categories_are_enforced` | 已覆盖 |
@@ -40,7 +48,7 @@
 可以说：
 
 - 安装脚本、合并逻辑、保真检查和静态结构已经自动化验证；
-- 临时目录中的完整安装可以工作；
+- 临时目录中的项目级安装、同步、冲突备份和卸载可以工作；
 - Skill 元数据和插件清单可以稳定解析；
 - chat 高亮规则已经成为可复用的能力约束。
 
