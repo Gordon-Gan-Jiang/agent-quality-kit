@@ -27,6 +27,7 @@ REQUIRED_CASE_FIELDS = {
     "hard_fail",
 }
 PLUGIN_REL = Path("plugins/engineering-communication")
+SKILL_NAME = "tech-comm"
 MARKETPLACE_REL = Path(".agents/plugins/marketplace.json")
 PROJECT_CONFIG_REL = Path(".codex/config.toml")
 ALLOWED_INSTALL_POLICIES = {"AVAILABLE", "INSTALLED_BY_DEFAULT", "NOT_AVAILABLE"}
@@ -266,8 +267,8 @@ def validate_repo(root: Path) -> tuple[list[str], list[str]]:
         root / PROJECT_CONFIG_REL,
         root / "core" / "AGENTS.fragment.md",
         root / "core" / "project-AGENTS.fragment.md",
-        plugin_root / "skills" / "technical-communication" / "SKILL.md",
-        plugin_root / "skills" / "technical-communication" / "agents" / "openai.yaml",
+        plugin_root / "skills" / SKILL_NAME / "SKILL.md",
+        plugin_root / "skills" / SKILL_NAME / "agents" / "openai.yaml",
         root / "evals" / "cases" / "core.jsonl",
         root / "evals" / "thresholds.toml",
         root / "scripts" / "install.py",
@@ -278,13 +279,15 @@ def validate_repo(root: Path) -> tuple[list[str], list[str]]:
         if not path.exists():
             errors.append(f"missing required file: {path.relative_to(root)}")
 
-    skill_path = plugin_root / "skills" / "technical-communication" / "SKILL.md"
+    skill_path = plugin_root / "skills" / SKILL_NAME / "SKILL.md"
     if skill_path.exists():
         frontmatter = read_frontmatter(skill_path)
         name = frontmatter.get("name", "")
         description = frontmatter.get("description", "")
         if not NAME_RE.fullmatch(name):
             errors.append("SKILL.md name must use lowercase letters, digits, and hyphens")
+        elif name != SKILL_NAME:
+            errors.append(f"SKILL.md name must be {SKILL_NAME!r}")
         if len(description) < 40:
             errors.append("SKILL.md description is too short to support reliable routing")
         if len(description) > 600:

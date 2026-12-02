@@ -45,7 +45,7 @@ class InstallTests(unittest.TestCase):
             target_home = Path(temp_dir)
             with contextlib.redirect_stdout(io.StringIO()):
                 result = main(["--target-home", str(target_home), "--apply", "--no-agents"])
-            installed = target_home / "skills" / "technical-communication"
+            installed = target_home / "skills" / "tech-comm"
             self.assertEqual(result, 0)
             self.assertTrue(installed.is_symlink())
             self.assertFalse((target_home / "AGENTS.md").exists())
@@ -66,16 +66,36 @@ class InstallTests(unittest.TestCase):
     def test_existing_skill_is_backed_up_before_replacement(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             target_home = Path(temp_dir)
-            existing = target_home / "skills" / "technical-communication"
+            existing = target_home / "skills" / "tech-comm"
             existing.mkdir(parents=True)
             (existing / "old.txt").write_text("old skill", encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()):
                 result = main(["--target-home", str(target_home), "--apply", "--no-agents"])
-            backups = list((target_home / "skills").glob("technical-communication.bak.*"))
+            backups = list((target_home / "skills").glob("tech-comm.bak.*"))
             self.assertEqual(result, 0)
             self.assertEqual(len(backups), 1)
             self.assertEqual((backups[0] / "old.txt").read_text(encoding="utf-8"), "old skill")
             self.assertTrue(existing.is_symlink())
+
+    def test_legacy_skill_is_backed_up_during_migration(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target_home = Path(temp_dir)
+            legacy = target_home / "skills" / "technical-communication"
+            legacy.mkdir(parents=True)
+            (legacy / "old.txt").write_text("legacy skill", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                result = main(["--target-home", str(target_home), "--apply", "--no-agents"])
+            backups = list(
+                (target_home / "skills").glob("technical-communication.bak.*")
+            )
+            self.assertEqual(result, 0)
+            self.assertFalse(legacy.exists())
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(
+                (backups[0] / "old.txt").read_text(encoding="utf-8"),
+                "legacy skill",
+            )
+            self.assertTrue((target_home / "skills" / "tech-comm").is_symlink())
 
 
 if __name__ == "__main__":

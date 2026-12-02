@@ -3,7 +3,7 @@
 [![Quality gates](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.1.3-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
+[![Version](https://img.shields.io/badge/version-v0.2.0-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
 
 一个可跨项目复用的 Codex 沟通能力包。目标不是让模型“写得更像 AI”，而是让技术回答更容易判断：
 
@@ -24,7 +24,7 @@
   → A/B 评测
 ```
 
-这不是一个“多装几个写作 Skill”的仓库。核心能力只有一个 `technical-communication` Skill，专项长文和润色能力应当在证明有增益后再增加。
+这不是一个“多装几个写作 Skill”的仓库。核心能力只有一个 `tech-comm` Skill，专项长文和润色能力应当在证明有增益后再增加。
 
 ## GitHub
 
@@ -41,7 +41,7 @@ agent-quality-kit/
 ├── plugins/engineering-communication/   # 可分发的 Codex 插件包
 │   ├── plugin.json                      # 可移植 Agent Plugins 清单
 │   ├── .codex-plugin/plugin.json        # Codex 兼容清单
-│   ├── skills/technical-communication/  # 主 Skill 与按需 references
+│   ├── skills/tech-comm/                # 主 Skill 与按需 references
 │   └── assets/                          # 插件图标
 ├── .agents/plugins/marketplace.json     # 仓库级插件市场
 ├── .codex/config.toml                   # 仅在本项目启用该插件
@@ -121,7 +121,7 @@ python3 scripts/manage_project.py doctor --project /path/to/project
 
 ```text
 target-project/
-├── .agents/skills/technical-communication/
+├── .agents/skills/tech-comm/
 ├── AGENTS.md
 └── .agent-quality-kit/install.json
 ```
@@ -135,6 +135,8 @@ git pull
 python3 scripts/manage_project.py sync --project /path/to/project --apply
 python3 scripts/manage_project.py doctor --project /path/to/project
 ```
+
+> **v0.2.0 迁移说明**：显式 Skill 名称由 `technical-communication` 改为 `tech-comm`。旧版项目先运行 `sync` dry-run，确认会把 `.agents/skills/technical-communication/` 迁移到 `.agents/skills/tech-comm/`；旧文件被本地修改时会拒绝迁移，需确认后使用 `--force` 备份覆盖。
 
 `init`、`sync` 和 `uninstall` 默认是 dry-run，只有显式传入 `--apply` 才修改文件。`sync` 发现本地修改和上游修改冲突时会拒绝覆盖；确认后才使用 `--force`，并自动备份原文件。
 
@@ -170,7 +172,7 @@ Codex 只会为受信任的项目加载项目级 `.codex/config.toml`。`enabled
 codex plugin marketplace add /absolute/path/to/agent-quality-kit
 
 # GitHub 仓库，建议固定 tag
-codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.1.3
+codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.2.0
 
 codex plugin marketplace list
 codex plugin list
@@ -191,7 +193,7 @@ target-project/
 
 目标项目的 `.agents/plugins/marketplace.json` 仍使用 `source.path = "./plugins/engineering-communication"`，`.codex/config.toml` 使用上面的启用配置。
 
-> 插件安装的是 `technical-communication` Skill；它不会自动把 `core/AGENTS.fragment.md` 写进全局 `AGENTS.md`。需要常驻沟通规则时，继续使用下一节的脚本安装，或把 `core/project-AGENTS.fragment.md` 合并到项目规则中。
+> 插件安装的是 `tech-comm` Skill；它不会自动把 `core/AGENTS.fragment.md` 写进全局 `AGENTS.md`。需要常驻沟通规则时，继续使用下一节的脚本安装，或把 `core/project-AGENTS.fragment.md` 合并到项目规则中。
 
 ### 2C. 使用脚本安装（全局 Skill + 全局规则）
 
@@ -220,7 +222,7 @@ python3 scripts/install.py --apply --no-agents
 复杂任务显式调用：
 
 ```text
-使用 $technical-communication 分析这个故障，区分事实、假设和验证步骤。
+使用 $tech-comm 分析这个故障，区分事实、假设和验证步骤。
 ```
 
 简单问题不应该加载 Skill。复杂解释、排障、方案比较、设计评审和交付说明才使用。

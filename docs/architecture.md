@@ -50,16 +50,16 @@ Codex 的输出质量问题通常不是单一问题：
 | 任务 | 行为 |
 |---|---|
 | 简单事实问答 | 直接回答，不加载 Skill |
-| 复杂解释 | 加载 `$technical-communication` → `answer.md` |
-| 故障分析 | 加载 `$technical-communication` → `diagnose.md` |
-| 方案比较/设计评审 | 加载 `$technical-communication` → `design-review.md` |
-| 代码交付 | 加载 `$technical-communication` → `delivery.md` |
+| 复杂解释 | 加载 `$tech-comm` → `answer.md` |
+| 故障分析 | 加载 `$tech-comm` → `diagnose.md` |
+| 方案比较/设计评审 | 加载 `$tech-comm` → `design-review.md` |
+| 代码交付 | 加载 `$tech-comm` → `delivery.md` |
 | 长中文文档 | 显式调用未来 `zh-doc` |
 | 纯润色 | 显式调用未来 `text-polish` |
 
 ### L4: Capability
 
-`plugins/engineering-communication/skills/technical-communication/SKILL.md` 是唯一主 Skill。它只放共享约束和模式路由，具体检查清单放在 `references/`，按需读取。
+`plugins/engineering-communication/skills/tech-comm/SKILL.md` 是唯一主 Skill。它只放共享约束和模式路由，具体检查清单放在 `references/`，按需读取。
 
 这样做的原因是 Codex 默认只预加载 Skill 的 `name + description`，正文和 references 是按需加载的。
 
@@ -111,7 +111,7 @@ agent-quality-kit checkout
         ↓
 project init
         ↓
-.agents/skills/technical-communication/
+.agents/skills/tech-comm/
 AGENTS.md managed block
 .agent-quality-kit/install.json
         ↓

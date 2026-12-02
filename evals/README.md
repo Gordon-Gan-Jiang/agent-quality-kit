@@ -10,7 +10,7 @@ Required fields:
 - `category`: failure class or task family.
 - `prompt`: the user request.
 - `expected_mode`: `direct`, `answer`, `diagnose`, `design`, `deliver`, `polish`, or `doc`.
-- `should_load`: whether `technical-communication` should be loaded.
+- `should_load`: whether `tech-comm` should be loaded.
 - `explicit_skill`: optional specialized skill that should be explicitly selected.
 - `must_include`: terms or facts that should survive in a correct answer.
 - `must_not`: unsupported or forbidden claims.
@@ -30,7 +30,7 @@ Required fields:
 
 1. Run with the current user configuration but without the skill.
 2. Run with the global policy only.
-3. Run with the global policy and `technical-communication`.
+3. Run with the global policy and `tech-comm`.
 4. Run with multiple skills to measure trigger interference.
 5. Repeat each task at least 3 times; use 5 for noisy tasks.
 6. Record hard failures separately from average quality.

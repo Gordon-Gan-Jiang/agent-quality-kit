@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.0 — 2026-12-02
+
+- **Breaking:** renamed the explicit skill command from `$technical-communication` to `$tech-comm`.
+- Renamed the distributable skill directory to `plugins/engineering-communication/skills/tech-comm/`.
+- Added automatic migration for existing project installs, including conflict detection, `--force` backups, legacy-file cleanup, and preservation of user-created files.
+- Added global-install migration that backs up a legacy `technical-communication` skill before installing `tech-comm`.
+- Updated plugin manifests, defaults, evaluation cases, docs, and version references.
+
 ## v0.1.3 — 2026-12-02
 
 - Added a project-level lifecycle: `init`, `sync`, `doctor`, and `uninstall`.

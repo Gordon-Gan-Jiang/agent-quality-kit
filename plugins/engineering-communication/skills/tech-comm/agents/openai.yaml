@@ -1,5 +1,5 @@
 interface:
   display_name: "Technical Communication"
   short_description: "Structure complex technical answers and delivery notes"
-  default_prompt: "Use $technical-communication to explain this technical issue clearly."
+  default_prompt: "Use $tech-comm to explain this technical issue clearly."
   brand_color: "#2563EB"

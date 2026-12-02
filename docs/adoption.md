@@ -49,7 +49,7 @@ python3 scripts/manage_project.py doctor --project /path/to/project
 target-project/
 ├── .agents/
 │   └── skills/
-│       └── technical-communication/
+│       └── tech-comm/
 │           ├── SKILL.md
 │           ├── agents/openai.yaml
 │           └── references/
@@ -103,7 +103,7 @@ target-project/
 目标项目通常应该提交：
 
 ```text
-.agents/skills/technical-communication/
+.agents/skills/tech-comm/
 AGENTS.md
 .agent-quality-kit/install.json
 ```
@@ -124,6 +124,16 @@ python3 scripts/manage_project.py doctor --project /path/to/project
 ```
 
 `sync` 默认是 dry-run，先显示计划，不修改文件。
+
+### 3.1 v0.2.0 skill rename migration
+
+`v0.2.0` changes the explicit skill name from `technical-communication` to `tech-comm`. Existing projects with a `v0.1.x` manifest are migrated by `sync`:
+
+1. Run `sync` without `--apply` and confirm the plan adds `tech-comm` files and removes the old managed files;
+2. Run `sync --apply`;
+3. Run `doctor` and verify the manifest now points to `.agents/skills/tech-comm`.
+
+User-created files inside the old skill directory are preserved. If a legacy managed file was modified locally, `sync` refuses to delete or replace it until `--force` is used; `--force` backs it up under `.agent-quality-kit/backups/sync-*`.
 
 同步判断规则：
 
@@ -228,7 +238,7 @@ codex plugin list
 远端来源建议固定 tag：
 
 ```bash
-codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.1.3
+codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.2.0
 ```
 
 ### 5.2 Enable it for one project
@@ -242,7 +252,7 @@ enabled = true
 
 Codex 只加载受信任项目的项目级配置。设置 `enabled = false` 会关闭该项目中的启用状态，但不会删除已安装的插件文件。
 
-插件安装的是 `technical-communication` Skill，不会自动修改目标项目的 `AGENTS.md`。需要项目规则时，使用第 2 节的项目级安装器。
+插件安装的是 `tech-comm` Skill，不会自动修改目标项目的 `AGENTS.md`。需要项目规则时，使用第 2 节的项目级安装器。
 
 ## 6. Global script installation
 
@@ -262,7 +272,7 @@ python3 scripts/install.py --apply
 
 ```text
 ${CODEX_HOME:-~/.codex}/AGENTS.md
-${CODEX_HOME:-~/.codex}/skills/technical-communication -> <repo>/plugins/engineering-communication/skills/technical-communication
+${CODEX_HOME:-~/.codex}/skills/tech-comm -> <repo>/plugins/engineering-communication/skills/tech-comm
 ```
 
 全局规则使用全局受管理标记：
@@ -318,7 +328,7 @@ agnix .
 ```text
 A: 当前基线
 B: 只加全局规则
-C: 全局规则 + technical-communication
+C: 全局规则 + tech-comm
 D: 全局规则 + 多个 Skill
 ```
 
@@ -329,7 +339,7 @@ D: 全局规则 + 多个 Skill
 跨项目使用时，不要直接依赖浮动分支。给能力包打 tag：
 
 ```bash
-git tag v0.1.3
+git tag v0.2.0
 ```
 
 项目在 `.agent-quality-kit/install.json` 和仓库提交中记录版本。升级前重新跑评测和 `validate_kit.py`。

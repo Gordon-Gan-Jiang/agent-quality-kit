@@ -1,6 +1,6 @@
 {
   "name": "engineering-communication",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "A thin, evaluation-driven Codex communication kit for clear technical explanations, diagnosis, design reviews, and delivery notes.",
   "author": {
     "name": "Gordon-Gan-Jiang",
@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "Engineering Communication",
     "shortDescription": "Clearer technical answers",
-    "longDescription": "A thin global communication contract plus a single technical-communication skill. It is designed to improve structure and clarity without replacing source investigation, tests, or project-specific facts.",
+    "longDescription": "A thin global communication contract plus a single tech-comm skill. It is designed to improve structure and clarity without replacing source investigation, tests, or project-specific facts.",
     "developerName": "Gordon-Gan-Jiang",
     "category": "Developer Tools",
     "capabilities": [
@@ -20,7 +20,7 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Use $technical-communication to explain this technical issue clearly.",
+      "Use $tech-comm to explain this technical issue clearly.",
       "Diagnose this failure and separate evidence from hypotheses."
     ],
     "brandColor": "#2563EB",

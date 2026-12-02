@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safely install the thin global policy and the technical-communication skill."""
+"""Safely install the thin global policy and the tech-comm skill."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from pathlib import Path
 
 BEGIN_MARKER = "<!-- BEGIN agent-quality-kit -->"
 END_MARKER = "<!-- END agent-quality-kit -->"
+LEGACY_SKILL_NAME = "technical-communication"
 
 
 def merge_managed_block(existing: str, fragment: str) -> str:
@@ -28,15 +29,24 @@ def merge_managed_block(existing: str, fragment: str) -> str:
     return existing + separator + block
 
 
-def install_skill(source: Path, target_home: Path) -> Path:
+def backup_skill(skill: Path) -> Path:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    backup = skill.with_name(f"{skill.name}.bak.{stamp}")
+    skill.rename(backup)
+    print(f"backed up existing skill to {backup}")
+    return backup
+
+
+def install_skill(source: Path, target_home: Path, legacy_name: str | None = None) -> Path:
     skills_dir = target_home / "skills"
     skills_dir.mkdir(parents=True, exist_ok=True)
+    if legacy_name:
+        legacy = skills_dir / legacy_name
+        if legacy.exists() or legacy.is_symlink():
+            backup_skill(legacy)
     target = skills_dir / source.name
     if target.exists() or target.is_symlink():
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
-        backup = target.with_name(f"{target.name}.bak.{stamp}")
-        target.rename(backup)
-        print(f"backed up existing skill to {backup}")
+        backup_skill(target)
     target.symlink_to(source, target_is_directory=True)
     return target
 
@@ -62,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
 
     root = Path(__file__).resolve().parents[1]
     skill_source = (
-        root / "plugins" / "engineering-communication" / "skills" / "technical-communication"
+        root / "plugins" / "engineering-communication" / "skills" / "tech-comm"
     )
     agents_fragment = root / "core" / "AGENTS.fragment.md"
     agents_target = args.target_home / "AGENTS.md"
@@ -80,7 +90,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     args.target_home.mkdir(parents=True, exist_ok=True)
-    installed_skill = install_skill(skill_source, args.target_home)
+    installed_skill = install_skill(
+        skill_source, args.target_home, legacy_name=LEGACY_SKILL_NAME
+    )
     print(f"installed skill: {installed_skill}")
 
     if not args.no_agents:

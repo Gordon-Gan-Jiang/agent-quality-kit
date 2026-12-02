@@ -22,7 +22,7 @@ Use this reference when the answer will be rendered in Codex chat and needs more
 
 Good:
 
-> **结论：先不要开启多个 Skill 自动路由。** 先测量 `technical-communication` 的触发率，再决定是否增加专项 Skill。
+> **结论：先不要开启多个 Skill 自动路由。** 先测量 `tech-comm` 的触发率，再决定是否增加专项 Skill。
 
 Bad:
 

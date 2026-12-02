@@ -10,7 +10,7 @@
 - 脚本负责可确定性的保真和结构校验；
 - 评测负责证明能力是否真的有增益。
 
-当前版本：`v0.1.3`。
+当前版本：`v0.2.0`。
 
 ## 2. 任务依赖
 
@@ -44,7 +44,7 @@ T4 Skill 激活率 / 误触发评测 ───────→ T5 A/B 与版本�
 - [x] 建立独立仓库和 MIT License；
 - [x] 抽离薄全局沟通规则；
 - [x] 抽离项目规则片段；
-- [x] 建立 `technical-communication` 主 Skill；
+- [x] 建立 `tech-comm` 主 Skill；
 - [x] 建立 explanation / diagnosis / design / delivery / chat rendering references；
 - [x] 建立改写保真检查；
 - [x] 建立仓库结构、插件清单和评测用例校验；
@@ -63,7 +63,7 @@ T4 Skill 激活率 / 误触发评测 ───────→ T5 A/B 与版本�
 ### T4：先测触发，再测质量
 
 1. 用 `evals/cases/core.jsonl` 跑基线；
-2. 记录每个用例是否加载 `technical-communication`；
+2. 记录每个用例是否加载 `tech-comm`；
 3. 先修复误触发和漏触发，再比较回答质量；
 4. 每次运行保留模型、版本、配置、token 和延迟。
 
@@ -73,7 +73,7 @@ T4 Skill 激活率 / 误触发评测 ───────→ T5 A/B 与版本�
 |---|---|
 | A | 当前基线 |
 | B | 只加全局规则 |
-| C | 全局规则 + `technical-communication` |
+| C | 全局规则 + `tech-comm` |
 | D | 全局规则 + 多个 Skill |
 
 每个任务至少运行 3 次；复杂任务和方差大的类别运行 5 次。任何硬失败都不允许用平均分抵消。
@@ -136,6 +136,6 @@ python3 scripts/install.py --apply
 ### 回滚
 
 - 全局规则：删除 `<!-- BEGIN agent-quality-kit -->` 到 `<!-- END agent-quality-kit -->` 的受管理块；
-- Skill：删除 `${CODEX_HOME}/skills/technical-communication`，恢复安装脚本生成的 `.bak.<时间戳>`；
+- Skill：删除 `${CODEX_HOME}/skills/tech-comm`，恢复安装脚本生成的 `.bak.<时间戳>`；
 - 版本：项目固定已验收的 Git tag，不直接跟随浮动分支；
 - 评测：保留失败样本和配置快照，回滚后重新跑同一组用例。

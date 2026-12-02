@@ -18,11 +18,12 @@ from typing import Any
 BEGIN_MARKER = "<!-- BEGIN agent-quality-kit-project -->"
 END_MARKER = "<!-- END agent-quality-kit-project -->"
 SCHEMA_VERSION = 1
-DEFAULT_KIT_VERSION = "0.1.3"
+DEFAULT_KIT_VERSION = "0.2.0"
 
 MANIFEST_REL = Path(".agent-quality-kit/install.json")
-SKILL_REL = Path(".agents/skills/technical-communication")
-PLUGIN_SKILL_REL = Path("plugins/engineering-communication/skills/technical-communication")
+LEGACY_SKILL_REL = Path(".agents/skills/technical-communication")
+SKILL_REL = Path(".agents/skills/tech-comm")
+PLUGIN_SKILL_REL = Path("plugins/engineering-communication/skills/tech-comm")
 GLOBAL_FRAGMENT_REL = Path("core/AGENTS.fragment.md")
 PROJECT_FRAGMENT_REL = Path("core/project-AGENTS.fragment.md")
 
@@ -207,7 +208,12 @@ def load_manifest(project_root: Path) -> dict[str, Any] | None:
     managed = data.get("managed_files")
     if not isinstance(managed, dict):
         raise KitError("install manifest managed_files must be an object")
-    skill_prefix = SKILL_REL.as_posix() + "/"
+    skill_value = data.get("skill")
+    if skill_value is None:
+        skill_value = SKILL_REL.as_posix()
+    if skill_value not in (SKILL_REL.as_posix(), LEGACY_SKILL_REL.as_posix()):
+        raise KitError("install manifest skill path is unsupported")
+    skill_prefix = str(skill_value) + "/"
     for relative, digest in managed.items():
         if not isinstance(relative, str) or not isinstance(digest, str):
             raise KitError("install manifest managed_files must map paths to hashes")
@@ -221,8 +227,6 @@ def load_manifest(project_root: Path) -> dict[str, Any] | None:
         if agents.get("path") != "AGENTS.md":
             raise KitError("install manifest agents.path must be AGENTS.md")
         safe_project_path(project_root, "AGENTS.md")
-    if data.get("skill") not in (None, SKILL_REL.as_posix()):
-        raise KitError("install manifest skill path is unsupported")
     return data
 
 
@@ -377,6 +381,11 @@ def plan_sync(
     conflicts: list[str] = []
     warnings: list[str] = []
     old_managed = manifest["managed_files"]
+    if manifest.get("skill") == LEGACY_SKILL_REL.as_posix():
+        warnings.append(
+            f"legacy skill migration: {LEGACY_SKILL_REL.as_posix()} -> "
+            f"{SKILL_REL.as_posix()}"
+        )
     source_targets = {
         (SKILL_REL / relative).as_posix(): content
         for relative, content in source.skill_files.items()
@@ -495,6 +504,7 @@ def apply_plan(
         if change.action == "remove" or (conflict and change.content is None):
             if change.target.exists():
                 change.target.unlink()
+                remove_empty_parents(change.target.parent, project_root)
             continue
         if change.action in {"add", "update", "conflict"}:
             assert change.content is not None
@@ -607,6 +617,11 @@ def doctor_project(
                 f"project is on kit {manifest_version}; current kit is {current_version}; "
                 "run `sync --apply`"
             )
+        if manifest.get("skill") == LEGACY_SKILL_REL.as_posix():
+            warnings.append(
+                f"project uses legacy skill path {LEGACY_SKILL_REL.as_posix()}; "
+                "run `sync --apply` to migrate"
+            )
 
     config_path = safe_project_path(project_root, ".codex/config.toml")
     if config_path.exists():
@@ -616,10 +631,16 @@ def doctor_project(
             errors.append(f".codex/config.toml is invalid: {exc}")
 
     codex_home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
-    global_skill = codex_home / "skills" / "technical-communication"
+    global_skill = codex_home / "skills" / SKILL_REL.name
     if global_skill.exists():
         warnings.append(
             f"global skill also exists: {global_skill}; avoid relying on two copies of the same skill"
+        )
+    legacy_global_skill = codex_home / "skills" / LEGACY_SKILL_REL.name
+    if legacy_global_skill.exists():
+        warnings.append(
+            f"legacy global skill also exists: {legacy_global_skill}; "
+            "remove it or rerun the global installer to back it up"
         )
 
     result = {
@@ -693,7 +714,9 @@ def uninstall_project(project_root: Path, *, apply: bool, force: bool) -> int:
         print("dry run: pass --apply to uninstall")
         return 0
 
-    skill_root = safe_project_path(project_root, SKILL_REL)
+    skill_root = safe_project_path(
+        project_root, manifest.get("skill") or SKILL_REL.as_posix()
+    )
     for target in removals:
         if force and target.exists():
             backup = backup_target(project_root, target, "uninstall")

@@ -1,5 +1,5 @@
 ---
-name: technical-communication
+name: tech-comm
 description: Organize complex technical explanations, failure analysis, solution comparisons, design reviews, and code delivery notes so conclusions, evidence, trade-offs, and unverified claims are easy to inspect. Do not use for simple factual answers, pure copy-editing, or as a substitute for investigation, tests, or source facts.
 ---
 
