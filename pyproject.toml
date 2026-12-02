@@ -1,6 +1,6 @@
 [project]
 name = "agent-quality-kit"
-version = "0.1.1"
+version = "0.1.2"
 description = "Reusable Codex communication policy, skill, and evaluation harness"
 requires-python = ">=3.11"
 dependencies = []
@@ -11,5 +11,5 @@ Repository = "https://github.com/Gordon-Gan-Jiang/agent-quality-kit.git"
 Issues = "https://github.com/Gordon-Gan-Jiang/agent-quality-kit/issues"
 
 [tool.agent-quality-kit]
-skill = "skills/technical-communication"
-plugin = ".codex-plugin/plugin.json"
+skill = "plugins/engineering-communication/skills/technical-communication"
+plugin = "plugins/engineering-communication/.codex-plugin/plugin.json"

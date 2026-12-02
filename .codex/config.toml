@@ -1,0 +1,3 @@
+# Enable this repository's plugin when the project is trusted.
+[plugins."engineering-communication@agent-quality-kit"]
+enabled = true

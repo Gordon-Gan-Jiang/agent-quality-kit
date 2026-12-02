@@ -1,0 +1,20 @@
+{
+  "name": "agent-quality-kit",
+  "interface": {
+    "displayName": "Agent Quality Kit"
+  },
+  "plugins": [
+    {
+      "name": "engineering-communication",
+      "source": {
+        "source": "local",
+        "path": "./plugins/engineering-communication"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

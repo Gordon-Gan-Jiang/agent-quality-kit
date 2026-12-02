@@ -59,7 +59,7 @@ Codex 的输出质量问题通常不是单一问题：
 
 ### L4: Capability
 
-`skills/technical-communication/SKILL.md` 是唯一主 Skill。它只放共享约束和模式路由，具体检查清单放在 `references/`，按需读取。
+`plugins/engineering-communication/skills/technical-communication/SKILL.md` 是唯一主 Skill。它只放共享约束和模式路由，具体检查清单放在 `references/`，按需读取。
 
 这样做的原因是 Codex 默认只预加载 Skill 的 `name + description`，正文和 references 是按需加载的。
 
@@ -81,6 +81,25 @@ Codex 的输出质量问题通常不是单一问题：
 3. 效率：触发率、误触发率、token、延迟。
 
 建议优先使用 Caliper 做 Skill 激活和 ablation，再用 skillfit 做版本比较。promptfoo 适合团队级模型矩阵和 CI；Langfuse 在真实任务量和团队协作达到一定规模后再接入。
+
+## Distribution
+
+可分发单元与评测工程分离：
+
+```text
+plugins/engineering-communication/   # 安装后实际加载的插件包
+├── plugin.json                      # 可移植清单
+├── .codex-plugin/plugin.json        # Codex 兼容清单
+├── skills/                          # Skill 能力
+└── assets/                          # UI 资源
+
+.agents/plugins/marketplace.json     # 仓库级发现与安装策略
+.codex/config.toml                   # 当前项目的启用范围
+```
+
+Codex 社区插件的通用做法是让 marketplace 只负责“发现哪些插件”，让插件目录只包含运行所需内容，让项目配置负责“是否启用”。这样既支持桌面端 Plugins Directory，也避免把 `.git`、测试、评测和未跟踪文件复制进插件缓存。
+
+repo marketplace 适合本地开发和团队分发，不等于公共 Plugins Directory 的上架发布。公共发布仍需走独立提交流程。
 
 ## Dependency direction
 

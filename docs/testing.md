@@ -20,6 +20,9 @@
 | Skill frontmatter 与名称 | 静态 | `scripts/validate_kit.py`、`quick_validate.py` | 已覆盖 |
 | Skill references 路由 | 静态 | `validate_kit.py` 检查链接文件存在 | 已覆盖 |
 | 插件清单和图标字段 | 静态 | `validate_kit.py`、`agnix` | 已覆盖 |
+| repo marketplace 结构与路径 | 静态 + 单元 | `validate_kit.py`、marketplace 单元测试 | 已覆盖 |
+| 项目级插件启用配置 | 静态 + 单元 | `.codex/config.toml` 校验 | 已覆盖 |
+| Codex CLI 插件安装 | 集成 | 临时 `CODEX_HOME` 中 `codex plugin marketplace add` + `codex plugin add` | 本地已验证 |
 | 评测用例重复 ID | 单元 | `test_eval_cases_have_unique_ids` | 已覆盖 |
 | 必需评测类别 | 单元 | `test_required_eval_categories_are_enforced` | 已覆盖 |
 | 插件短描述长度 | 单元 | `test_short_description_limit_is_enforced` | 已覆盖 |

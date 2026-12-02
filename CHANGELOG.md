@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.2 — 2026-12-02
+
+- Added a repo marketplace so the plugin can be discovered and installed from the Codex Plugins Directory.
+- Moved distributable plugin files into `plugins/engineering-communication/` to follow the common Codex plugin layout.
+- Added project-scoped plugin enablement through `.codex/config.toml`.
+- Added marketplace structure, path containment, identity, and policy validation with unit tests.
+- Documented project-local installation, self-contained project distribution, and CLI fallback.
+
 ## v0.1.1 — 2026-12-02
 
 - Added explicit chat rendering guidance for minimal bold, inline code, tables, and warnings.

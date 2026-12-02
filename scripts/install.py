@@ -61,7 +61,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = Path(__file__).resolve().parents[1]
-    skill_source = root / "skills" / "technical-communication"
+    skill_source = (
+        root / "plugins" / "engineering-communication" / "skills" / "technical-communication"
+    )
     agents_fragment = root / "core" / "AGENTS.fragment.md"
     agents_target = args.target_home / "AGENTS.md"
 

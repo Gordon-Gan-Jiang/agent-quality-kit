@@ -3,7 +3,7 @@
 [![Quality gates](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.1.1-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
+[![Version](https://img.shields.io/badge/version-v0.1.2-2563EB.svg)](https://github.com/Gordon-Gan-Jiang/agent-quality-kit/releases)
 
 一个可跨项目复用的 Codex 沟通能力包。目标不是让模型“写得更像 AI”，而是让技术回答更容易判断：
 
@@ -38,18 +38,54 @@
 
 ```text
 agent-quality-kit/
-├── core/                         # 可直接合并进全局/项目 AGENTS.md 的片段
-├── skills/technical-communication/
-│   ├── SKILL.md                  # 主 Skill 入口
-│   ├── agents/openai.yaml        # UI 元数据和调用策略
-│   └── references/               # 按模式加载的详细指南
-├── evals/                        # 回归任务、评分规则和门槛
-├── scripts/                      # 校验、改写保真检查、安装
-├── tests/                        # 标准库 unittest
-├── docs/                         # 架构、接入、任务拆分
-├── plugin.json                   # 可移植 Agent Plugins 清单
-└── .codex-plugin/plugin.json     # Codex 兼容清单
+├── plugins/engineering-communication/   # 可分发的 Codex 插件包
+│   ├── plugin.json                      # 可移植 Agent Plugins 清单
+│   ├── .codex-plugin/plugin.json        # Codex 兼容清单
+│   ├── skills/technical-communication/  # 主 Skill 与按需 references
+│   └── assets/                          # 插件图标
+├── .agents/plugins/marketplace.json     # 仓库级插件市场
+├── .codex/config.toml                   # 仅在本项目启用该插件
+├── core/                                # 可合并进全局/项目 AGENTS.md 的片段
+├── evals/                               # 回归任务、评分规则和门槛
+├── scripts/                             # 校验、改写保真检查、安装
+├── tests/                               # 标准库 unittest
+└── docs/                                # 架构、接入、任务拆分
 ```
+
+### Codex 社区插件的通用做法
+
+一个 Codex 插件通常把“可分发能力”和“仓库工程材料”分开：
+
+- 插件根目录放 `plugin.json`，声明名称、版本、作者和界面元数据；
+- `skills/` 放一个或多个带 `SKILL.md` 的可复用工作流；
+- 需要外部服务时，再放 MCP 配置和认证信息；
+- 图标、截图等资源放在 `assets/`；
+- 用 marketplace JSON 把插件目录暴露给 Codex 的 Plugins Directory；
+- 项目通过 `.codex/config.toml` 控制插件是否启用。
+
+因此本仓库不再把整个仓库根目录直接当成插件源，而是把插件收进 `plugins/engineering-communication/`。仓库级 marketplace 的 `source.path` 指向这个目录：
+
+```json
+{
+  "name": "agent-quality-kit",
+  "plugins": [
+    {
+      "name": "engineering-communication",
+      "source": {
+        "source": "local",
+        "path": "./plugins/engineering-communication"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
+```
+
+`source.path` 必须相对 marketplace 根目录、以 `./` 开头，并留在仓库内部。
 
 ## 快速开始
 
@@ -72,19 +108,68 @@ bash scripts/check.sh
 CHECK_AGNIX=1 bash scripts/check.sh
 ```
 
-### 2. 本地预览安装
+### 2A. 通过 Codex 插件目录安装（推荐，项目级）
+
+把本仓库放在 Codex 中打开并信任项目。仓库内的 `.agents/plugins/marketplace.json` 会让 Codex 识别它为一个 repo marketplace。
+
+1. 重启 ChatGPT desktop app，使 marketplace 变更生效；
+2. 打开 **Plugins Directory**；
+3. 选择 **Agent Quality Kit**；
+4. 安装 **Engineering Communication**；
+5. 在目标项目的 `.codex/config.toml` 中加入：
+
+```toml
+[plugins."engineering-communication@agent-quality-kit"]
+enabled = true
+```
+
+Codex 只会为受信任的项目加载项目级 `.codex/config.toml`。`enabled = false` 会在保留插件文件的同时关闭该项目中的启用状态。
+
+如果桌面端没有自动显示 marketplace，可以先用 CLI 注册本地或远端来源：
+
+```bash
+# 本地仓库
+codex plugin marketplace add /absolute/path/to/agent-quality-kit
+
+# GitHub 仓库，建议固定 tag
+codex plugin marketplace add Gordon-Gan-Jiang/agent-quality-kit --ref v0.1.2
+
+codex plugin marketplace list
+codex plugin list
+```
+
+安装后的插件会被缓存；修改插件目录后，重启桌面端以加载新文件。
+
+#### 把插件放进目标项目
+
+如果目标项目需要自包含，复制最小插件包和 marketplace 文件即可：
+
+```text
+target-project/
+├── .agents/plugins/marketplace.json
+├── .codex/config.toml
+└── plugins/engineering-communication/
+```
+
+目标项目的 `.agents/plugins/marketplace.json` 仍使用 `source.path = "./plugins/engineering-communication"`，`.codex/config.toml` 使用上面的启用配置。
+
+> 插件安装的是 `technical-communication` Skill；它不会自动把 `core/AGENTS.fragment.md` 写进全局 `AGENTS.md`。需要常驻沟通规则时，继续使用下一节的脚本安装，或把 `core/project-AGENTS.fragment.md` 合并到项目规则中。
+
+### 2B. 使用脚本安装（全局 Skill + 全局规则）
+
+先预览：
 
 ```bash
 python3 scripts/install.py --print
 ```
 
-### 3. 应用安装
-
-安装脚本会把全局规则写入受管理的标记块，并把 Skill 链接到 `${CODEX_HOME:-~/.codex}/skills/`。已存在的 Skill 目录会先备份。
+应用：
 
 ```bash
 python3 scripts/install.py --apply
 ```
+
+安装脚本会把全局规则写入受管理的标记块，并把 Skill 链接到 `${CODEX_HOME:-~/.codex}/skills/`。已存在的 Skill 目录会先备份。
 
 如果只想安装 Skill，不修改全局 `AGENTS.md`：
 
@@ -92,7 +177,7 @@ python3 scripts/install.py --apply
 python3 scripts/install.py --apply --no-agents
 ```
 
-### 4. 使用
+### 3. 使用
 
 复杂任务显式调用：
 
@@ -142,6 +227,7 @@ MVP 已完成：
 - 安装脚本；
 - 20 个评测用例；
 - 可移植与兼容插件清单；
+- 仓库级 marketplace 与项目级启用配置；
 - 本地和 GitHub Actions 质量闸门；
 - 标准库单元测试。
 

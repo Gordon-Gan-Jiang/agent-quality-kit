@@ -10,7 +10,7 @@
 - 脚本负责可确定性的保真和结构校验；
 - 评测负责证明能力是否真的有增益。
 
-当前版本：`v0.1.1`。
+当前版本：`v0.1.2`。
 
 ## 2. 任务依赖
 
@@ -36,7 +36,7 @@ T4 Skill 激活率 / 误触发评测 ───────→ T5 A/B 与版本�
 | T3 | P1 | 本地已完成 | `scripts/check.sh`、GitHub Actions、`agnix` 配置 | 本地一条命令通过；首次推送后确认 Actions 实际通过 | T2 |
 | T4 | P0 | 待开始 | Caliper 运行结果、激活率、误触发率 | 简单问答不加载主 Skill；复杂任务触发精确率达到 80% | T1、T3 |
 | T5 | P0 | 待开始 | A/B/ablation 报告和准入结论 | 硬失败为 0；结构评分至少提升 10%；无质量收益的 token 增长被拒绝 | T0、T4 |
-| T6 | P1 | 待开始 | 带 tag 的版本、接入说明、回滚方式 | 两个以上项目可固定版本接入；升级可回滚 | T5 |
+| T6 | P1 | 进行中 | 带 tag 的版本、repo marketplace、项目级启用配置、接入说明、回滚方式 | 两个以上项目可固定版本接入；升级可回滚 | T5 |
 | T7 | P2 | 待开始 | `zh-doc`、`text-polish`、`stc-check` 中经证明有增益的专项包 | 每个包有独立触发描述、至少 3 个案例、显式调用策略 | T5 |
 
 ## 4. 已完成 MVP 的具体内容
@@ -51,6 +51,8 @@ T4 Skill 激活率 / 误触发评测 ───────→ T5 A/B 与版本�
 - [x] 建立安全安装脚本和 `--print` 预览模式；
 - [x] 建立 20 个评测用例；
 - [x] 建立可移植 `plugin.json` 与 Codex 兼容清单；
+- [x] 建立 `plugins/engineering-communication/` 标准插件目录；
+- [x] 建立 repo marketplace 与项目级 `.codex/config.toml` 启用配置；
 - [x] 建立本地和 CI 质量闸门；
 - [x] 建立标准库单元测试。
 
@@ -76,7 +78,23 @@ T4 Skill 激活率 / 误触发评测 ───────→ T5 A/B 与版本�
 
 ### T6：接入真实项目
 
-优先只在临时 `CODEX_HOME` 验证，确认后再更新真实配置：
+Codex 页面路径：
+
+1. 在 Codex 中打开本仓库并信任项目；
+2. 重启 ChatGPT desktop app；
+3. 在 Plugins Directory 的 **Agent Quality Kit** 来源中安装 **Engineering Communication**；
+4. 在目标项目 `.codex/config.toml` 中启用 `engineering-communication@agent-quality-kit`。
+
+CLI 验证路径：
+
+```bash
+codex plugin marketplace add /absolute/path/to/agent-quality-kit
+codex plugin marketplace list
+codex plugin list
+codex plugin add engineering-communication@agent-quality-kit
+```
+
+手工全局安装路径仍然保留：
 
 ```bash
 python3 scripts/install.py --print
@@ -84,7 +102,7 @@ python3 scripts/install.py --apply --no-agents
 python3 scripts/install.py --apply
 ```
 
-建议先只安装 Skill，再单独评估全局 `AGENTS.md` 的影响。
+建议先只安装 Skill，再单独评估全局 `AGENTS.md` 的影响。插件安装与全局规则安装是两条路径，不要假设安装插件会自动写入全局 `AGENTS.md`。
 
 ## 6. 准入与回滚
 

@@ -26,6 +26,11 @@ REQUIRED_CASE_FIELDS = {
     "must_not",
     "hard_fail",
 }
+PLUGIN_REL = Path("plugins/engineering-communication")
+MARKETPLACE_REL = Path(".agents/plugins/marketplace.json")
+PROJECT_CONFIG_REL = Path(".codex/config.toml")
+ALLOWED_INSTALL_POLICIES = {"AVAILABLE", "INSTALLED_BY_DEFAULT", "NOT_AVAILABLE"}
+ALLOWED_AUTH_POLICIES = {"ON_INSTALL", "ON_USE"}
 
 
 def read_frontmatter(path: Path) -> dict[str, str]:
@@ -137,18 +142,132 @@ def validate_manifest(root: Path, path: Path, portable: bool, errors: list[str])
     return manifest
 
 
+def validate_marketplace(root: Path, plugin_root: Path, errors: list[str]) -> None:
+    path = root / MARKETPLACE_REL
+    if not path.exists():
+        return
+
+    marketplace = load_manifest(path, errors)
+    if not marketplace:
+        return
+
+    marketplace_name = marketplace.get("name")
+    if not isinstance(marketplace_name, str) or not NAME_RE.fullmatch(marketplace_name):
+        errors.append("marketplace name must use lowercase letters, digits, and hyphens")
+
+    interface = marketplace.get("interface")
+    if not isinstance(interface, dict) or not isinstance(interface.get("displayName"), str):
+        errors.append("marketplace must define interface.displayName")
+    elif not interface["displayName"].strip():
+        errors.append("marketplace interface.displayName must not be empty")
+
+    entries = marketplace.get("plugins")
+    if not isinstance(entries, list) or not entries:
+        errors.append("marketplace must define a non-empty plugins list")
+        return
+
+    root_resolved = root.resolve()
+    names: set[str] = set()
+    for index, entry in enumerate(entries, 1):
+        label = f"marketplace plugin #{index}"
+        if not isinstance(entry, dict):
+            errors.append(f"{label} must be a JSON object")
+            continue
+
+        name = entry.get("name")
+        if not isinstance(name, str) or not NAME_RE.fullmatch(name):
+            errors.append(f"{label} name must use lowercase letters, digits, and hyphens")
+        elif name in names:
+            errors.append(f"duplicate marketplace plugin name: {name}")
+        else:
+            names.add(name)
+            label = f"marketplace plugin {name}"
+
+        policy = entry.get("policy")
+        if not isinstance(policy, dict):
+            errors.append(f"{label} must define policy")
+        else:
+            installation = policy.get("installation")
+            authentication = policy.get("authentication")
+            if installation not in ALLOWED_INSTALL_POLICIES:
+                errors.append(f"{label} has invalid policy.installation: {installation}")
+            if authentication not in ALLOWED_AUTH_POLICIES:
+                errors.append(f"{label} has invalid policy.authentication: {authentication}")
+
+        if not isinstance(entry.get("category"), str) or not entry["category"].strip():
+            errors.append(f"{label} must define a non-empty category")
+
+        source = entry.get("source")
+        if not isinstance(source, dict):
+            errors.append(f"{label} source must be a JSON object")
+            continue
+        if source.get("source") != "local":
+            errors.append(f"{label} source.source must be local for this repository")
+            continue
+
+        source_path = source.get("path")
+        if not isinstance(source_path, str) or not source_path.startswith("./"):
+            errors.append(f"{label} source.path must start with ./")
+            continue
+
+        target = (root / source_path).resolve()
+        try:
+            target.relative_to(root_resolved)
+        except ValueError:
+            errors.append(f"{label} source.path must stay inside the repository")
+            continue
+        if not target.is_dir():
+            errors.append(f"{label} source.path is not a directory: {source_path}")
+            continue
+
+        plugin_manifest_path = target / "plugin.json"
+        if not plugin_manifest_path.exists():
+            errors.append(f"{label} source.path does not contain plugin.json")
+            continue
+        plugin_manifest = load_manifest(plugin_manifest_path, errors)
+        if plugin_manifest:
+            if plugin_manifest.get("name") != name:
+                errors.append(f"{label} name does not match plugin.json")
+            if not plugin_manifest.get("version"):
+                errors.append(f"{label} plugin.json must define version")
+
+    own_manifest_path = plugin_root / "plugin.json"
+    if own_manifest_path.exists():
+        own_manifest = load_manifest(own_manifest_path, errors)
+    else:
+        own_manifest = {}
+    own_name = own_manifest.get("name") if own_manifest else None
+    if own_name and isinstance(marketplace_name, str):
+        config_path = root / PROJECT_CONFIG_REL
+        if config_path.exists():
+            try:
+                config = tomllib.loads(config_path.read_text(encoding="utf-8"))
+            except tomllib.TOMLDecodeError as exc:
+                errors.append(f".codex/config.toml is invalid: {exc}")
+            else:
+                plugin_key = f"{own_name}@{marketplace_name}"
+                configured = config.get("plugins", {}).get(plugin_key, {})
+                if not isinstance(configured, dict) or configured.get("enabled") is not True:
+                    errors.append(
+                        f".codex/config.toml must enable this repository's plugin: {plugin_key}"
+                    )
+
+
 def validate_repo(root: Path) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
+    plugin_root = root / PLUGIN_REL
     required = [
-        root / "plugin.json",
-        root / ".codex-plugin" / "plugin.json",
-        root / "assets" / "composer-icon.svg",
-        root / "assets" / "logo.svg",
+        plugin_root / "plugin.json",
+        plugin_root / ".codex-plugin" / "plugin.json",
+        plugin_root / "assets" / "composer-icon.svg",
+        plugin_root / "assets" / "logo.svg",
+        root / MARKETPLACE_REL,
+        root / PROJECT_CONFIG_REL,
         root / "core" / "AGENTS.fragment.md",
         root / "core" / "project-AGENTS.fragment.md",
-        root / "skills" / "technical-communication" / "SKILL.md",
-        root / "skills" / "technical-communication" / "agents" / "openai.yaml",
+        plugin_root / "skills" / "technical-communication" / "SKILL.md",
+        plugin_root / "skills" / "technical-communication" / "agents" / "openai.yaml",
         root / "evals" / "cases" / "core.jsonl",
         root / "evals" / "thresholds.toml",
         root / "scripts" / "install.py",
@@ -158,7 +277,7 @@ def validate_repo(root: Path) -> tuple[list[str], list[str]]:
         if not path.exists():
             errors.append(f"missing required file: {path.relative_to(root)}")
 
-    skill_path = root / "skills" / "technical-communication" / "SKILL.md"
+    skill_path = plugin_root / "skills" / "technical-communication" / "SKILL.md"
     if skill_path.exists():
         frontmatter = read_frontmatter(skill_path)
         name = frontmatter.get("name", "")
@@ -176,10 +295,15 @@ def validate_repo(root: Path) -> tuple[list[str], list[str]]:
             if not (skill_path.parent / ref).exists():
                 errors.append(f"SKILL.md references missing file: {ref}")
 
-    portable = validate_manifest(root, root / "plugin.json", portable=True, errors=errors)
+    portable = validate_manifest(
+        plugin_root,
+        plugin_root / "plugin.json",
+        portable=True,
+        errors=errors,
+    )
     compatibility = validate_manifest(
-        root,
-        root / ".codex-plugin" / "plugin.json",
+        plugin_root,
+        plugin_root / ".codex-plugin" / "plugin.json",
         portable=False,
         errors=errors,
     )
@@ -187,6 +311,7 @@ def validate_repo(root: Path) -> tuple[list[str], list[str]]:
         for key in ("name", "version"):
             if portable.get(key) != compatibility.get(key):
                 errors.append(f"plugin manifests disagree on {key}")
+    validate_marketplace(root, plugin_root, errors)
 
     cases_path = root / "evals" / "cases" / "core.jsonl"
     cases: list[dict[str, Any]] = []
